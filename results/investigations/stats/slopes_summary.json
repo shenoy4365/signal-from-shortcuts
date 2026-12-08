@@ -1,0 +1,181 @@
+{
+ "multiverse": {
+  "n_specs_syn": 672,
+  "frac_wilcoxon_lt_0.05_syn": 0.9508928571428571,
+  "frac_sign_lt_0.05_syn": 0.6190476190476191,
+  "frac_median_pos_syn": 1.0,
+  "wilcoxon_p_quantiles_syn": {
+   "0.1": 0.0003,
+   "0.25": 0.0005,
+   "0.5": 0.0017,
+   "0.75": 0.0124,
+   "0.9": 0.0345
+  },
+  "n_pos_range_syn": [
+   27,
+   44
+  ],
+  "by_factor_frac_sig": {
+   "min_dist": {
+    "10.0": 1.0,
+    "20.0": 1.0,
+    "30.0": 0.8526785714285714
+   },
+   "excl_pd": {
+    "false": 0.9672619047619048,
+    "true": 0.9345238095238095
+   },
+   "stat": {
+    "gamma=0.3": 0.9930555555555556,
+    "gamma=0.6": 0.9791666666666666,
+    "gamma=0.68": 0.9722222222222222,
+    "gamma=1.0": 0.9236111111111112,
+    "partial_spearman": 0.8333333333333334,
+    "spearman": 0.9166666666666666
+   },
+   "dist_adj": {
+    "bands": 0.9814814814814815,
+    "exp15": 0.8958333333333334,
+    "none": 0.9814814814814815
+   },
+   "bin_weight": {
+    "count": 0.953125,
+    "equal": 0.9479166666666666
+   },
+   "patient_agg": {
+    "count": 0.9702380952380952,
+    "equal": 0.9702380952380952,
+    "first": 0.9047619047619048,
+    "last": 0.9583333333333334
+   }
+  },
+  "frac_wilcoxon_lt_0.05_rigid": 0.9851190476190477
+ },
+ "primary": {
+  "n": 60,
+  "n_pos": 35,
+  "sign_p": 0.2450608330229457,
+  "wilcoxon_p": 0.02620204006469242,
+  "t_p": 0.008044012987868852,
+  "signflip_mean_p": 0.006349682515874206,
+  "median": 46.792254218840576,
+  "median_ci95": [
+   -14.655959064960413,
+   92.68854963586855
+  ],
+  "mean": 75.64033224385643
+ },
+ "loo_wilcoxon_p": {
+  "min": 0.01446337127359178,
+  "max": 0.04006778035396241,
+  "most_influential_id": 56
+ },
+ "fragility_remove_top_k_for_p_gt_0.05": 2,
+ "test_retest_scan_slopes": {
+  "n_patients_two_scans": 25,
+  "pearson": 0.7609523381251365,
+  "pearson_p": 1.004127280669022e-05,
+  "spearman": 0.6123076923076923,
+  "spearman_p": 0.0011407067477000083,
+  "same_sign_frac": 0.64
+ },
+ "icc_scan_slopes": {
+  "icc": 0.783997699644622,
+  "sd_between": 189.23092775158824,
+  "sd_within": 99.3262210173053
+ },
+ "test_retest_rigid": {
+  "n": 25,
+  "pearson": 0.8462405769357502,
+  "spearman": 0.6892307692307692,
+  "spearman_p": 0.00013864377397777142
+ },
+ "multiplicity_all8": {
+  "ADC class P, rigid": {
+   "wilcoxon_p": 0.00073,
+   "holm": 0.00437,
+   "bh": 0.00194,
+   "bonferroni": 0.00582
+  },
+  "ADC class P, SyN": {
+   "wilcoxon_p": 0.0262,
+   "holm": 0.10481,
+   "bh": 0.04192,
+   "bonferroni": 0.20962
+  },
+  "ADC class B, rigid": {
+   "wilcoxon_p": 0.26003,
+   "holm": 0.52006,
+   "bh": 0.29717,
+   "bonferroni": 1.0
+  },
+  "ADC class B, SyN": {
+   "wilcoxon_p": 0.43954,
+   "holm": 0.52006,
+   "bh": 0.43954,
+   "bonferroni": 1.0
+  },
+  "FLAIR class P, SyN": {
+   "wilcoxon_p": 0.05968,
+   "holm": 0.17903,
+   "bh": 0.07957,
+   "bonferroni": 0.47741
+  },
+  "FLAIR class B, SyN": {
+   "wilcoxon_p": 0.0,
+   "holm": 4e-05,
+   "bh": 4e-05,
+   "bonferroni": 4e-05
+  },
+  "log|J| class P, SyN": {
+   "wilcoxon_p": 0.00322,
+   "holm": 0.01612,
+   "bh": 0.00645,
+   "bonferroni": 0.02579
+  },
+  "log|J| class B, SyN": {
+   "wilcoxon_p": 2e-05,
+   "holm": 0.00017,
+   "bh": 9e-05,
+   "bonferroni": 0.00019
+  }
+ },
+ "multiplicity_syn6": {
+  "ADC class P, SyN": {
+   "wilcoxon_p": 0.0262,
+   "holm": 0.07861,
+   "bh": 0.0393,
+   "bonferroni": 0.15721
+  },
+  "ADC class B, SyN": {
+   "wilcoxon_p": 0.43954,
+   "holm": 0.43954,
+   "bh": 0.43954,
+   "bonferroni": 1.0
+  },
+  "FLAIR class P, SyN": {
+   "wilcoxon_p": 0.05968,
+   "holm": 0.11935,
+   "bh": 0.07161,
+   "bonferroni": 0.35806
+  },
+  "FLAIR class B, SyN": {
+   "wilcoxon_p": 0.0,
+   "holm": 3e-05,
+   "bh": 3e-05,
+   "bonferroni": 3e-05
+  },
+  "log|J| class P, SyN": {
+   "wilcoxon_p": 0.00322,
+   "holm": 0.01289,
+   "bh": 0.00645,
+   "bonferroni": 0.01934
+  },
+  "log|J| class B, SyN": {
+   "wilcoxon_p": 2e-05,
+   "holm": 0.00012,
+   "bh": 7e-05,
+   "bonferroni": 0.00014
+  }
+ }
+}

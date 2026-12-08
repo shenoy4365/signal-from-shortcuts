@@ -1,0 +1,12 @@
+fact,value
+n_patients_total,27.0
+timepoints_min,3.0
+timepoints_max,19.0
+n_dti_no_mni,8.0
+n_odd_presc,1.0
+odd_presc_gy,57.0
+odd_n_fx,33.0
+tr_pre,4.7
+tr_post,4.37
+n_cross_upgrade,1.0
+n_qc_review,2.0

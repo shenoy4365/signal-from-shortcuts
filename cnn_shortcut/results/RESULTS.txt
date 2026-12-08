@@ -1,0 +1,196 @@
+
+=== injected effect k = 0 | tissue = all | 137 patients ===
+slope_observed         mean -0.0214  median -0.0239  pos  31%  p_wilcox 1.8e-05  p_flip 0.0005
+slope_pred_dose        mean -0.0426  median -0.0314  pos  16%  p_wilcox 2.3e-18  p_flip 5e-05
+slope_pred_anat        mean -0.0223  median -0.0170  pos  31%  p_wilcox 9.7e-08  p_flip 5e-05
+slope_pred_borrow      mean -0.0313  median -0.0207  pos  24%  p_wilcox 6.7e-11  p_flip 5e-05
+slope_resid_anat       mean +0.0009  median -0.0031  pos  45%  p_wilcox 0.57  p_flip 0.83
+slope_attr_dose        mean -0.0098  median -0.0098  pos  16%  p_wilcox 4.6e-18  p_flip 5e-05
+slope_attr_borrow      mean -0.0013  median -0.0018  pos  34%  p_wilcox 1e-05  p_flip 5e-05
+r_dose                 mean +0.7355  median +0.7611  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_anat                 mean +0.7449  median +0.7680  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_borrow               mean +0.7338  median +0.7573  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+skill r_dose - r_anat: mean -0.0094, p_wilcox 9.4e-09
+skill r_dose - r_borrow: mean +0.0017, p_wilcox 0.026
+
+=== injected effect k = 0 | tissue = class4 | 137 patients ===
+slope_observed         mean -0.0178  median -0.0332  pos  36%  p_wilcox 0.0014  p_flip 0.33
+slope_pred_dose        mean -0.0942  median -0.0743  pos  20%  p_wilcox 5.4e-13  p_flip 5e-05
+slope_pred_anat        mean -0.0432  median -0.0526  pos  26%  p_wilcox 7.1e-08  p_flip 0.0011
+slope_pred_borrow      mean -0.0924  median -0.0608  pos  25%  p_wilcox 2.9e-11  p_flip 5e-05
+slope_resid_anat       mean +0.0254  median +0.0194  pos  60%  p_wilcox 0.034  p_flip 0.026
+slope_attr_dose        mean -0.0095  median -0.0107  pos  17%  p_wilcox 2.2e-15  p_flip 5e-05
+slope_attr_borrow      mean +0.0002  median -0.0004  pos  47%  p_wilcox 0.83  p_flip 0.56
+r_dose                 mean +0.6343  median +0.6652  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_anat                 mean +0.6494  median +0.6782  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_borrow               mean +0.6321  median +0.6617  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+skill r_dose - r_anat: mean -0.0151, p_wilcox 0.00037
+skill r_dose - r_borrow: mean +0.0022, p_wilcox 0.53
+
+=== injected effect k = 0 | tissue = near_csf | 137 patients ===
+slope_observed         mean -0.0948  median -0.0888  pos  16%  p_wilcox 3.6e-16  p_flip 5e-05
+slope_pred_dose        mean -0.1319  median -0.1074  pos   6%  p_wilcox 9.2e-22  p_flip 5e-05
+slope_pred_anat        mean -0.1053  median -0.0851  pos   7%  p_wilcox 3.8e-20  p_flip 5e-05
+slope_pred_borrow      mean -0.1224  median -0.0988  pos   9%  p_wilcox 8e-21  p_flip 5e-05
+slope_resid_anat       mean +0.0105  median +0.0111  pos  58%  p_wilcox 0.047  p_flip 0.052
+slope_attr_dose        mean -0.0112  median -0.0118  pos  14%  p_wilcox 1.2e-18  p_flip 5e-05
+slope_attr_borrow      mean +0.0005  median +0.0003  pos  53%  p_wilcox 0.18  p_flip 0.08
+r_dose                 mean +0.7704  median +0.7863  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_anat                 mean +0.7795  median +0.8001  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_borrow               mean +0.7676  median +0.7838  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+skill r_dose - r_anat: mean -0.0091, p_wilcox 7.8e-09
+skill r_dose - r_borrow: mean +0.0027, p_wilcox 0.0029
+
+=== injected effect k = 0 | tissue = parenchyma | 137 patients ===
+slope_observed         mean +0.0335  median +0.0209  pos  72%  p_wilcox 2e-08  p_flip 5e-05
+slope_pred_dose        mean +0.0187  median +0.0195  pos  75%  p_wilcox 1.6e-09  p_flip 5e-05
+slope_pred_anat        mean +0.0387  median +0.0353  pos  87%  p_wilcox 1e-18  p_flip 5e-05
+slope_pred_borrow      mean +0.0305  median +0.0299  pos  82%  p_wilcox 2.8e-15  p_flip 5e-05
+slope_resid_anat       mean -0.0052  median -0.0152  pos  36%  p_wilcox 0.011  p_flip 0.36
+slope_attr_dose        mean -0.0085  median -0.0087  pos  23%  p_wilcox 3.5e-15  p_flip 5e-05
+slope_attr_borrow      mean -0.0025  median -0.0033  pos  34%  p_wilcox 7.8e-12  p_flip 5e-05
+r_dose                 mean +0.6696  median +0.6949  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_anat                 mean +0.6789  median +0.7068  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_borrow               mean +0.6716  median +0.6990  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+skill r_dose - r_anat: mean -0.0093, p_wilcox 2.2e-06
+skill r_dose - r_borrow: mean -0.0019, p_wilcox 0.14
+
+=== injected effect k = 0 | tissue = pb | 137 patients ===
+slope_observed         mean -0.0344  median -0.0302  pos  32%  p_wilcox 4e-06  p_flip 5e-05
+slope_pred_dose        mean -0.0525  median -0.0439  pos  20%  p_wilcox 1.7e-16  p_flip 5e-05
+slope_pred_anat        mean -0.0356  median -0.0211  pos  31%  p_wilcox 1.5e-08  p_flip 5e-05
+slope_pred_borrow      mean -0.0413  median -0.0319  pos  30%  p_wilcox 1.9e-11  p_flip 5e-05
+slope_resid_anat       mean +0.0012  median -0.0056  pos  45%  p_wilcox 0.36  p_flip 0.81
+slope_attr_dose        mean -0.0096  median -0.0104  pos  19%  p_wilcox 7.1e-17  p_flip 5e-05
+slope_attr_borrow      mean -0.0014  median -0.0022  pos  33%  p_wilcox 1.3e-06  p_flip 5e-05
+r_dose                 mean +0.6744  median +0.6965  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_anat                 mean +0.6861  median +0.7131  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_borrow               mean +0.6719  median +0.6987  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+skill r_dose - r_anat: mean -0.0117, p_wilcox 5.9e-09
+skill r_dose - r_borrow: mean +0.0025, p_wilcox 0.01
+
+=== injected effect k = 0 | tissue = pb_near_csf | 137 patients ===
+slope_observed         mean -0.0552  median -0.0376  pos  28%  p_wilcox 4.8e-07  p_flip 5e-05
+slope_pred_dose        mean -0.0825  median -0.0641  pos  17%  p_wilcox 2.2e-15  p_flip 5e-05
+slope_pred_anat        mean -0.0571  median -0.0378  pos  24%  p_wilcox 1.5e-09  p_flip 5e-05
+slope_pred_borrow      mean -0.0731  median -0.0545  pos  23%  p_wilcox 6.4e-12  p_flip 5e-05
+slope_resid_anat       mean +0.0018  median +0.0016  pos  51%  p_wilcox 0.5  p_flip 0.76
+slope_attr_dose        mean -0.0113  median -0.0124  pos  17%  p_wilcox 5.3e-18  p_flip 5e-05
+slope_attr_borrow      mean +0.0006  median +0.0004  pos  54%  p_wilcox 0.18  p_flip 0.08
+r_dose                 mean +0.7004  median +0.7155  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_anat                 mean +0.7110  median +0.7263  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_borrow               mean +0.6970  median +0.7145  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+skill r_dose - r_anat: mean -0.0106, p_wilcox 8.5e-08
+skill r_dose - r_borrow: mean +0.0034, p_wilcox 0.0014
+
+=== injected effect k = 0 | tissue = pb_parenchyma | 137 patients ===
+slope_observed         mean +0.0088  median +0.0011  pos  50%  p_wilcox 0.63  p_flip 0.18
+slope_pred_dose        mean -0.0076  median -0.0062  pos  44%  p_wilcox 0.022  p_flip 0.019
+slope_pred_anat        mean +0.0114  median +0.0093  pos  58%  p_wilcox 0.0062  p_flip 0.0012
+slope_pred_borrow      mean +0.0036  median +0.0039  pos  55%  p_wilcox 0.41  p_flip 0.28
+slope_resid_anat       mean -0.0027  median -0.0163  pos  36%  p_wilcox 0.013  p_flip 0.64
+slope_attr_dose        mean -0.0083  median -0.0086  pos  26%  p_wilcox 8.7e-14  p_flip 5e-05
+slope_attr_borrow      mean -0.0027  median -0.0033  pos  33%  p_wilcox 3.1e-12  p_flip 5e-05
+r_dose                 mean +0.6258  median +0.6580  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_anat                 mean +0.6357  median +0.6682  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_borrow               mean +0.6283  median +0.6533  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+skill r_dose - r_anat: mean -0.0099, p_wilcox 1.7e-06
+skill r_dose - r_borrow: mean -0.0025, p_wilcox 0.052
+
+=== injected effect k = 0.05 | tissue = all | 137 patients ===
+slope_observed         mean +0.0286  median +0.0261  pos  73%  p_wilcox 1.3e-06  p_flip 5e-05
+slope_pred_dose        mean +0.0025  median +0.0094  pos  61%  p_wilcox 0.13  p_flip 0.57
+slope_pred_anat        mean -0.0078  median -0.0026  pos  47%  p_wilcox 0.2  p_flip 0.07
+slope_pred_borrow      mean -0.0270  median -0.0171  pos  37%  p_wilcox 3.4e-07  p_flip 5e-05
+slope_resid_anat       mean +0.0364  median +0.0347  pos  78%  p_wilcox 8.2e-13  p_flip 5e-05
+slope_attr_dose        mean +0.0424  median +0.0414  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+slope_attr_borrow      mean -0.0011  median -0.0015  pos  33%  p_wilcox 5.2e-06  p_flip 5e-05
+r_dose                 mean +0.7328  median +0.7522  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_anat                 mean +0.7453  median +0.7625  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_borrow               mean +0.7330  median +0.7584  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+skill r_dose - r_anat: mean -0.0125, p_wilcox 2.5e-13
+skill r_dose - r_borrow: mean -0.0002, p_wilcox 0.35
+
+=== injected effect k = 0.05 | tissue = class4 | 137 patients ===
+slope_observed         mean +0.0322  median +0.0168  pos  55%  p_wilcox 0.11  p_flip 0.069
+slope_pred_dose        mean -0.0556  median -0.0346  pos  36%  p_wilcox 4.7e-05  p_flip 0.0001
+slope_pred_anat        mean -0.0299  median -0.0397  pos  34%  p_wilcox 5.2e-05  p_flip 0.024
+slope_pred_borrow      mean -0.0799  median -0.0540  pos  28%  p_wilcox 6.3e-09  p_flip 5e-05
+slope_resid_anat       mean +0.0621  median +0.0508  pos  72%  p_wilcox 3.7e-09  p_flip 5e-05
+slope_attr_dose        mean +0.0400  median +0.0380  pos  99%  p_wilcox 5.5e-23  p_flip 5e-05
+slope_attr_borrow      mean -0.0003  median -0.0009  pos  40%  p_wilcox 0.051  p_flip 0.42
+r_dose                 mean +0.6311  median +0.6638  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_anat                 mean +0.6498  median +0.6820  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_borrow               mean +0.6316  median +0.6563  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+skill r_dose - r_anat: mean -0.0188, p_wilcox 1.2e-05
+skill r_dose - r_borrow: mean -0.0006, p_wilcox 0.35
+
+=== injected effect k = 0.05 | tissue = near_csf | 137 patients ===
+slope_observed         mean -0.0448  median -0.0388  pos  34%  p_wilcox 3.5e-06  p_flip 5e-05
+slope_pred_dose        mean -0.0854  median -0.0629  pos  19%  p_wilcox 2e-15  p_flip 5e-05
+slope_pred_anat        mean -0.0886  median -0.0703  pos  15%  p_wilcox 9.8e-18  p_flip 5e-05
+slope_pred_borrow      mean -0.1165  median -0.0879  pos  11%  p_wilcox 1.1e-19  p_flip 5e-05
+slope_resid_anat       mean +0.0438  median +0.0382  pos  77%  p_wilcox 1.2e-12  p_flip 5e-05
+slope_attr_dose        mean +0.0451  median +0.0437  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+slope_attr_borrow      mean +0.0004  median +0.0001  pos  51%  p_wilcox 0.17  p_flip 0.15
+r_dose                 mean +0.7665  median +0.7835  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_anat                 mean +0.7794  median +0.7936  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_borrow               mean +0.7667  median +0.7786  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+skill r_dose - r_anat: mean -0.0129, p_wilcox 6.4e-14
+skill r_dose - r_borrow: mean -0.0002, p_wilcox 0.66
+
+=== injected effect k = 0.05 | tissue = parenchyma | 137 patients ===
+slope_observed         mean +0.0835  median +0.0709  pos  93%  p_wilcox 1.2e-21  p_flip 5e-05
+slope_pred_dose        mean +0.0618  median +0.0626  pos  97%  p_wilcox 6.7e-23  p_flip 5e-05
+slope_pred_anat        mean +0.0507  median +0.0480  pos  93%  p_wilcox 8.5e-21  p_flip 5e-05
+slope_pred_borrow      mean +0.0343  median +0.0355  pos  87%  p_wilcox 1.1e-18  p_flip 5e-05
+slope_resid_anat       mean +0.0328  median +0.0219  pos  74%  p_wilcox 3e-08  p_flip 5e-05
+slope_attr_dose        mean +0.0407  median +0.0400  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+slope_attr_borrow      mean -0.0022  median -0.0030  pos  20%  p_wilcox 1.2e-13  p_flip 5e-05
+r_dose                 mean +0.6706  median +0.6957  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_anat                 mean +0.6820  median +0.7032  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_borrow               mean +0.6713  median +0.7005  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+skill r_dose - r_anat: mean -0.0113, p_wilcox 1.1e-06
+skill r_dose - r_borrow: mean -0.0007, p_wilcox 0.17
+
+=== injected effect k = 0.05 | tissue = pb | 137 patients ===
+slope_observed         mean +0.0156  median +0.0198  pos  61%  p_wilcox 0.025  p_flip 0.035
+slope_pred_dose        mean -0.0066  median +0.0026  pos  53%  p_wilcox 0.89  p_flip 0.21
+slope_pred_anat        mean -0.0203  median -0.0071  pos  46%  p_wilcox 0.0063  p_flip 0.00015
+slope_pred_borrow      mean -0.0381  median -0.0257  pos  32%  p_wilcox 1.4e-09  p_flip 5e-05
+slope_resid_anat       mean +0.0358  median +0.0285  pos  76%  p_wilcox 4.5e-12  p_flip 5e-05
+slope_attr_dose        mean +0.0432  median +0.0429  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+slope_attr_borrow      mean -0.0011  median -0.0016  pos  31%  p_wilcox 3.9e-06  p_flip 5e-05
+r_dose                 mean +0.6715  median +0.6966  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_anat                 mean +0.6867  median +0.7115  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_borrow               mean +0.6705  median +0.6965  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+skill r_dose - r_anat: mean -0.0152, p_wilcox 4.5e-13
+skill r_dose - r_borrow: mean +0.0010, p_wilcox 0.24
+
+=== injected effect k = 0.05 | tissue = pb_near_csf | 137 patients ===
+slope_observed         mean -0.0052  median +0.0124  pos  53%  p_wilcox 0.97  p_flip 0.63
+slope_pred_dose        mean -0.0355  median -0.0165  pos  40%  p_wilcox 0.00054  p_flip 0.00015
+slope_pred_anat        mean -0.0380  median -0.0171  pos  39%  p_wilcox 0.00011  p_flip 0.0001
+slope_pred_borrow      mean -0.0682  median -0.0466  pos  25%  p_wilcox 2.1e-11  p_flip 5e-05
+slope_resid_anat       mean +0.0327  median +0.0312  pos  72%  p_wilcox 7.7e-08  p_flip 5e-05
+slope_attr_dose        mean +0.0465  median +0.0459  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+slope_attr_borrow      mean +0.0007  median +0.0007  pos  55%  p_wilcox 0.019  p_flip 0.011
+r_dose                 mean +0.6957  median +0.7137  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_anat                 mean +0.7115  median +0.7295  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_borrow               mean +0.6953  median +0.7152  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+skill r_dose - r_anat: mean -0.0158, p_wilcox 1.2e-12
+skill r_dose - r_borrow: mean +0.0004, p_wilcox 0.6
+
+=== injected effect k = 0.05 | tissue = pb_parenchyma | 137 patients ===
+slope_observed         mean +0.0588  median +0.0511  pos  85%  p_wilcox 1.4e-15  p_flip 5e-05
+slope_pred_dose        mean +0.0361  median +0.0353  pos  84%  p_wilcox 5.3e-17  p_flip 5e-05
+slope_pred_anat        mean +0.0232  median +0.0202  pos  69%  p_wilcox 1.7e-09  p_flip 5e-05
+slope_pred_borrow      mean +0.0064  median +0.0036  pos  55%  p_wilcox 0.1  p_flip 0.04
+slope_resid_anat       mean +0.0355  median +0.0260  pos  73%  p_wilcox 4.9e-09  p_flip 5e-05
+slope_attr_dose        mean +0.0416  median +0.0408  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+slope_attr_borrow      mean -0.0023  median -0.0030  pos  20%  p_wilcox 4.9e-14  p_flip 5e-05
+r_dose                 mean +0.6285  median +0.6568  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_anat                 mean +0.6387  median +0.6685  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+r_borrow               mean +0.6270  median +0.6549  pos 100%  p_wilcox 3.1e-24  p_flip 5e-05
+skill r_dose - r_anat: mean -0.0102, p_wilcox 1.5e-06
+skill r_dose - r_borrow: mean +0.0014, p_wilcox 0.094

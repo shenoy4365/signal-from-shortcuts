@@ -1,0 +1,1 @@
+follow-up days since baseline: median 42, max 147; scans after day 42: 39 in 17 patients; after day 70: 14 in 12 patients; total 78

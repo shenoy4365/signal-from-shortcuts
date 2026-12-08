@@ -1,0 +1,49 @@
+{
+ "slope_delta": {
+  "n_pos": 35,
+  "n": 60,
+  "median": 46.792254218840576,
+  "sign_p": 0.2450608330229457,
+  "wilcoxon_p": 0.02620204006469242
+ },
+ "slope_base": {
+  "n_pos": 50,
+  "n": 60,
+  "median": 87.66071828158229,
+  "sign_p": 1.6163814566157175e-07,
+  "wilcoxon_p": 8.731795030663172e-06
+ },
+ "slope_fu": {
+  "n_pos": 50,
+  "n": 60,
+  "median": 135.27023379483919,
+  "sign_p": 1.6163814566157175e-07,
+  "wilcoxon_p": 1.2527221745279947e-07
+ },
+ "slope_ancova": {
+  "n_pos": 36,
+  "n": 60,
+  "median": 84.12611286751951,
+  "sign_p": 0.1550019040032606,
+  "wilcoxon_p": 0.0011094562101724166
+ },
+ "corr_delta_vs_base_patient": {
+  "pearson": -0.29624960635973835,
+  "spearman": -0.28913587107529876,
+  "spearman_p": 0.02505091685213348
+ },
+ "test_retest_fu_only": {
+  "n": 25,
+  "spearman": 0.5646153846153846,
+  "spearman_p": 0.0032783882441606714,
+  "pearson": 0.9141138455856196
+ },
+ "test_retest_delta": {
+  "n": 25,
+  "spearman": 0.6123076923076923,
+  "pearson": 0.7609523381251365
+ },
+ "sd_slope_base_patient": 291.82671688629256,
+ "sd_slope_delta_patient": 213.58053483514334,
+ "sd_slope_fu_patient": 306.3492862319845
+}

@@ -1,0 +1,117 @@
+\section{Supplementary results}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/figS_classes.pdf}{\includegraphics[width=\linewidth]{figures/figS_classes.pdf}}{\tbd{figure pending}}
+\caption{Tissue-class audit (\TxQCN{} patients with a four-class baseline segmentation; panel b: the \TxQCNadc{} of them with baseline ADC). (a) Median fraction of deep tissue far from CSF (expected white matter) and of the superficial ribbon (expected cortex) assigned to each $k$-means class. (b) Baseline ADC by class; real white matter has \emph{lower} ADC than gray matter. (c) Fraction of each class within \SI{6}{mm} of CSF. Class P is mostly deep parenchyma; class B is a CSF-boundary partial-volume class.}
+\label{fig:classes}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{L{0.52\linewidth}L{0.44\linewidth}}
+\toprule
+Analysis & Result \\
+\midrule
+\multicolumn{2}{l}{\emph{FLAIR}}\\
+Class P, borrowed dose (dose term only; with distance term) & \FLPplacebo{}; \FLPplaceboDist{} \\
+Deep parenchyma, real dose vs borrowed dose & \FLdeepreal{} vs \FLdeepplacebo{} \\
+Class B, $<\SI{6}{mm}$ from CSF & \FLBnear{} \\
+Class B, $\geq\SI{6}{mm}$ from CSF & \FLBfar{} \\
+Class B, CSF-proximity pattern removed & \FLBcsfadj{} \\
+\quad same, injected $+0.05$ effect & \FLBcsfinj{} \\
+\midrule
+\multicolumn{2}{l}{\emph{$\log|J|$, class B}}\\
+Real dose & \LJBreal{} \\
+Borrowed dose (dose term only; with distance term) & \LJBplacebo{}; \LJBplaceboDist{} \\
+$<\SI{6}{mm}$ from CSF; $\geq\SI{6}{mm}$ & \LJBnear{}; \LJBfar{} \\
+One depth or ventricle-proximity covariate added & positive in \VolDepthAdj{} \\
+Ventricular enlargement vs periventricular dose & \VolVentRho{}; adjusted for tumor volume and ventricular asymmetry, $p=\VolVentAdjP$ \\
+\midrule
+\multicolumn{2}{l}{\emph{$\log|J|$, class P}}\\
+Real dose (control pipeline) & \LJPreal{} \\
+Borrowed dose (dose term only; with distance term) & \LJPplacebo{}; \LJPplaceboDist{} \\
+Deep parenchyma (classes P and B, $\geq\SI{15}{mm}$ deep, $\geq\SI{6}{mm}$ from CSF) & \LJdeep{} \\
+Excluding scans with progression & \SlopeLJGMNoPD{} \\
+Superficial class P, real vs borrowed dose & \LJSreal{} vs \LJSplacebo{} \\
+\midrule
+\multicolumn{2}{l}{\emph{Synthetic deformations (one patient; true vs recovered $\log|J|$)}}\\
+Global 3\% linear expansion & \VolGlobalTruth{} vs \VolGlobalRec{} \\
+Tissue next to enlarging ventricles & \VolVentTruth{} vs \VolVentRec{} \\
+Intensity $+15\%$ / $-15\%$, no motion; noise only & \VolIntensUp{} / \VolIntensDown{}; \VolNullBlob{} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Further negative-control results for FLAIR and local volume (deformably registered data, control pipeline). Values are per-patient median slopes (change at \SI{60}{Gy} $\EQD$) with Wilcoxon $p$ and, where given, the number of patients with a positive slope; the row excluding progression gives the mean with sign-flip $p$ (Table~\ref{tab:slopes}).}
+\label{tab:controls-extra}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{L{0.46\linewidth}L{0.50\linewidth}}
+\toprule
+Analysis & Result (\adcunit{} at \SI{60}{Gy} $\EQD$) \\
+\midrule
+\multicolumn{2}{l}{\emph{Conventional slope}}\\
+Specification curve (\StSpecN{} specifications) & Wilcoxon $p<0.05$ in \StSpecFrac{}; sign test $p<0.05$ in \StSpecSign{} \\
+Per-scan Spearman slopes & \StSpearman{} \\
+Voxel-weighted, patients not on \SI{40.05}{Gy}/15 & \StArmStd{} \\
+Equal-weight / rank-based, same patients & \StArmEqual{} / \StArmStdRank{} \\
+\midrule
+\multicolumn{2}{l}{\emph{Mirror comparison (mean, sign-flip $p$)}}\\
+Conventional, mirror-pipeline voxels (SyN) & \MirHeadline{} \\
+Mirror pairs (SyN) & \MirPairs{} \\
+Difference (SyN) & \MirDiff{} \\
+Rigid: conventional; mirror pairs; difference & \MirHeadRigid{}; \MirPairsRigid{}; \MirDiffRigid{} \\
+Mirror pairs, 60/30 and 40.05/15 schedules & \MirArmStd{} and \MirArmHypo{} \\
+Mirror pairs $\geq\SI{6}{mm}$ from CSF & \MirCSF{} \\
+\quad same, classes P and B pooled & $p=\TxMirParCsfP$ (nominal; one of 15 variants) \\
+Both voxels class P & $\TxMirStrict$ ($p=\TxMirStrictP$) \\
+Mirror pairs, borrowed dose & \MirPlacebo{} \\
+Power for $+50$ / conventional size ($t$-test) & \MirPowerFifty{} / \MirPowerHead{} (Wilcoxon: \MirPowerWil{}) \\
+\midrule
+\multicolumn{2}{l}{\emph{Anatomical adjustment (median, Wilcoxon $p$)}}\\
+Ventricle and sulcal-CSF covariates & \VolDepthADC{} \\
+Anatomy pattern removed: CSF-proximity features & \ADCPanatcsf{} \\
+\quad geometry features & \ADCPanatgeom{} \\
+\quad all six features & \ADCPanat{} \\
+Injected $+50$, CSF-proximity adjustment & \ADCPcsfinj{} \\
+Injected $+50$, six-feature adjustment & median recovery \ADCPanatrecov{}, $p=\ADCPanatinjp$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Further results for ADC in class P (CFB-GBM, deformably registered unless stated).}
+\label{tab:adc-extra}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/figS_jacobian.pdf}{\includegraphics[width=\linewidth]{figures/figS_jacobian.pdf}}{\tbd{figure pending}}
+\caption{Synthetic validation of the deformable-registration Jacobian (one patient, \SI{2}{mm}, the registration settings used in the main analysis; color range $\pm0.3$ in $\log|J|$). Top: true $\log|J|$ of the synthetic deformation; bottom: $\log|J|$ recovered by SyN. Columns: ventricular enlargement (with compensating shrinkage of the surrounding tissue, blue ring); a $+15\%$ intensity change without deformation; ventricular enlargement with weaker regularization (flow $\sigma$ 1.5 instead of 3 voxels). The recovered field is smooth and attenuated, loses the shrinkage around the ventricles, and responds to a pure intensity change.}
+\label{fig:jacobian}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/figS_design_times.png}{\includegraphics[width=0.85\linewidth]{figures/figS_design_times.png}}{\tbd{figure pending}}
+\caption{Timing of ADC follow-up scans (class P, deformably registered set). (a) First and second follow-ups after the end of RT. (b) The \KinTwoFu{} patients with two ADC follow-ups.}
+\label{fig:design}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\begin{adjustbox}{max width=\linewidth}
+\IfFileExists{table2_params.tex}{\input{table2_params}}{\tbd{table pending}}
+\end{adjustbox}
+\caption{Posterior medians (90\% credible intervals) of the power-law kinetic model for ADC in class P outside the target, $\alpha/\beta=\SI{2}{Gy}$. Reported for completeness only. The curvature $\gamma$ and the patient spread $\sigma_A$ are not robust (Section~\ref{sec:res-fragile}); in a refit, the posterior standard deviation of the effect at \SI{60}{Gy} was about \StCrIwidth{} times smaller than a patient bootstrap's; $k_{\text{off}}$ and $P$ are determined by their priors; $A_{\text{pop}}$ is the amplitude at \SI{60}{Gy} when $K(t)=1$, not the change at the scan times; and the effect was not confirmed by the geometry-matched comparison (Section~\ref{sec:res-mirror}) or by the confirmatory test (Section~\ref{sec:res-sailor}).}
+\label{tab:params}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/figS1_alpha_beta.png}{\includegraphics[width=0.49\linewidth]{figures/figS1_alpha_beta.png}\hfill\includegraphics[width=0.49\linewidth]{figures/figS1b_alpha_beta.png}}{\tbd{figure pending}}
+\caption{Profile likelihood of $\alpha/\beta$ (left of each panel) and residual schedule effect (right) for new FLAIR hyperintensity with the target region included (left) and for FLAIR outside the target (right); $n$ is the number of patients in the two main schedules with analyzable data.}
+\label{fig:ab}
+\end{figure}

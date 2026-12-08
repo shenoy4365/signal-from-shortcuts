@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Separating Signal from Shortcuts: Negative Controls for Learning Dose-Response from Brain MRI After Glioblastoma Radiotherapy"
+type: software
+license: MIT
+date-released: 2026-12-08
+repository-code: "https://github.com/shenoy4365/signal-from-shortcuts"
+url: "https://github.com/shenoy4365/signal-from-shortcuts"
+authors:
+  - family-names: Shenoy
+    given-names: Arnav
+    affiliation: "University of Illinois Urbana-Champaign"
+  - family-names: Savjani
+    given-names: Ricky
+    affiliation: "Department of Radiation Oncology, University of California, Los Angeles"
+preferred-citation:
+  type: article
+  title: "Separating Signal from Shortcuts: Negative Controls for Learning Dose-Response from Brain MRI After Glioblastoma Radiotherapy"
+  authors:
+    - family-names: Shenoy
+      given-names: Arnav
+    - family-names: Savjani
+      given-names: Ricky
+  year: 2026
+  journal: "arXiv preprint"
+  # add the arXiv identifier (e.g. "arXiv:2612.xxxxx") once posted

@@ -1,0 +1,217 @@
+% Results section (input from main.tex). Numbers: numbers.tex, numbers_inv.tex and numbers_ext.tex (all generated; see main.tex header).
+\subsection{Cohort and registration}
+Of 264 patients in CFB-GBM, \NdosePatients{} had a dose map and \NfuPatients{} had at least one follow-up MRI that passed processing (\NfuScans{} follow-up scans; Figure~\ref{fig:flow}, Table~\ref{tab:cohort}). Median age was \TxAgeMedian{} years. Of the \NdosePatients{} patients, \TxArmStdAll{} received \SI{60}{Gy} in 30 fractions, \TxArmHypoAll{} received \SI{40.05}{Gy} in 15 fractions and \TxArmOtherAll{} other schedules (one of them \SI{45}{Gy} in 15 fractions). Follow-ups were acquired a median of \TxFuWeeks{} weeks (IQR \TxFuWeeksIQR) after the end of RT. ADC was available at baseline and follow-up for \NadcPatients{} patients (\NadcScans{} follow-up scans), all on one \SI{1.5}{T} scanner; \KinTwoFu{} of them had two ADC follow-ups. Deformable registration improved the brain-masked normalized cross-correlation between follow-up and baseline T1Gd in \TxRegImproved{} registered pairs (median \TxNccRigid{} rigid, \TxNccSyn{} after SyN).
+
+\begin{table}[htbp]
+\centering\small
+\begin{adjustbox}{max width=\linewidth}
+\input{table1_cohort}
+\end{adjustbox}
+\caption{Cohort characteristics (CFB-GBM, open data). Follow-up scans are counted only when analyzable, so the first two columns share the same scans. Not all patients had a resection; some had a tumor biopsy only. Extent of surgery is not recorded per patient in the collection, so it is not tabulated. IQR: interquartile range; PS: performance status.}
+\label{tab:cohort}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_example.pdf}
+\caption{Analysis design in one patient. (a) Baseline post-contrast T1 with the GTV (red) and isodose lines. (b) Candidate analysis voxels (class P or B at baseline, $\geq$\SI{10}{mm} from the GTV, $<$\SI{85}{\percent} of the prescription; the follow-up and brain-edge criteria are not applied in this panel), colored by local dose. (c) ADC change at the second follow-up after deformable registration (CSF and brain edge hidden). (d) The patient's mean ADC change per \SI{4}{Gy} dose band at both follow-ups (rigid alignment, classes P and B pooled); the offset between scans is absorbed by a per-scan term, so only the shape across dose within a scan is used. Dashed line: \SI{85}{\percent} of the prescription, above which voxels are excluded.}
+\label{fig:example}
+\end{figure}
+
+\subsection{Conventional dose--response models}
+Figure~\ref{fig:example} illustrates the analysis in one patient. Averaged over patients, change in the analyzed tissue varied with local dose for ADC and FLAIR (Figure~\ref{fig:descriptive}) and for $\log|J|$ (Table~\ref{tab:slopes}). With the patient as the unit of inference (Table~\ref{tab:slopes}), the mean dose slope after deformable registration was positive for ADC in class P, negative for FLAIR in class B and positive for $\log|J|$ in class B. After Holm correction across the six deformably registered endpoint$\times$class tests, all three remained significant, as did a smaller positive $\log|J|$ slope in class P. Taken at face value, these results would imply that radiation raises ADC, lowers FLAIR signal and expands tissue in a dose-dependent way, even far from the tumor.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_descriptive.pdf}
+\caption{Change in analyzed tissue as a function of local $\EQD$ ($\alpha/\beta=\SI{2}{Gy}$), by time after the end of RT and schedule (rigid alignment; FLAIR pooled over classes P and B). Each patient's change is taken relative to the same scan's tissue below \SI{6}{Gy}. Points: means over patients with \SI{95}{\percent} bootstrap intervals; the label in each panel gives the maximum number of patients per point for each schedule. Class P: parenchymal; class B: CSF-boundary (Section~\ref{sec:res-classes}).}
+\label{fig:descriptive}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\begin{adjustbox}{max width=\linewidth}
+\IfFileExists{table3_slopes.tex}{\input{table3_slopes}}{\tbd{table pending}}
+\end{adjustbox}
+\caption{Conventional patient-level dose slopes. For each scan, bin means were regressed, weighted by voxel count, on $(\EQD/60)^{0.6}$ and $e^{-d/15\,\mathrm{mm}}$ ($d$: distance to the GTV); slopes were averaged per patient (units: change at \SI{60}{Gy} $\EQD$; \adcunit{} for ADC, normalized intensity for FLAIR, $\log|J|$ for volume). Positive: patients with slope $>0$. Sign-flip: two-sided permutation test of the mean slope (20{,}000 sign flips; smallest reportable $p$ is $5\times10^{-5}$). Holm: adjusted across the six deformably registered (SyN) tests without exclusions. These are the results \emph{before} negative controls; see Table~\ref{tab:controls}.}
+\label{tab:slopes}
+\end{table}
+
+\subsection{Tissue-class audit}\label{sec:res-classes}
+The $k$-means classes did not correspond to gray and white matter (Appendix Figure~\ref{fig:classes}; \TxQCN{} patients with a four-class baseline segmentation). In deep tissue far from CSF, where white matter dominates, a median of \QCdeepP{} of voxels fell in class P and only \QCdeepB{} in class B. Class B lay within \SI{6}{mm} of CSF for \QCBnearCSF{} of its voxels, its baseline ADC was closer to that of CSF (median \QCadcB{} vs \QCadcP{}\,\adcunit{} for class P), and only \QCBstable{} of its voxels were assigned to class B again at follow-up. Class B is a partial-volume class at CSF boundaries, and class P is mostly deep parenchyma, including white matter.
+
+\subsection{Negative controls for FLAIR and local volume}\label{sec:res-flair}
+Table~\ref{tab:controls} summarizes the controls for the three strongest associations; further control results are in Appendix Table~\ref{tab:controls-extra}.
+
+\paragraph{FLAIR.} The class-B FLAIR decrease failed the controls. Another patient's dose map, applied to tissue that received less than \SI{5}{Gy}, reproduced about half of it ($\TxCtlFlPlac$, against $\TxCtlFlConv$ with the patient's own dose; Figure~\ref{fig:controls}a). The decrease was confined to voxels within \SI{6}{mm} of CSF. It was also present contralaterally and $\geq\SI{30}{mm}$ from the tumor, did not depend on scanner change, and was smallest in baseline-hyperintense voxels. Subtracting a CSF-proximity pattern learned from other patients' low-dose tissue removed it entirely, and the same adjustment still detected an injected $+0.05$ effect. In class P the conventional FLAIR slope was not significant, but borrowed dose maps produced a slope there as well, and in deep parenchyma the small increase with the real dose was matched by the placebo.
+
+\paragraph{Local volume.} The class-B $\log|J|$ association passed the borrowed-dose control (Figure~\ref{fig:controls}c), so a dose-shaped pattern shared across patients does not explain it. Three observations point instead to the registration at CSF boundaries. First, like FLAIR, it was confined to voxels within \SI{6}{mm} of CSF. Second, SyN produced a similar signal on synthetic data (Appendix Figure~\ref{fig:jacobian}). It recovered most of a global expansion, but next to enlarging ventricles it reported tissue that truly shrank as expanding, and a pure $+15\%$ intensity change with no motion produced a positive $\log|J|$ of \VolIntensUp{}. Third, adding any single depth or ventricle-proximity covariate to the patient-level test made the association non-significant. Ventricular enlargement correlated with periventricular dose, but not after adjustment for baseline tumor volume and ventricular asymmetry, which points to relief of mass effect. The synthetic test used one patient, so it shows that the registration \emph{can} produce this signal; the CSF confinement and the covariate results indicate that it most likely did.
+
+The smaller class-P $\log|J|$ association passed the borrowed-dose control with the dose term alone. It was not significant in deep parenchyma or after excluding scans with progression, and it rests on the same endpoint that failed the synthetic validation, so we do not count it as a candidate effect.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_controls.pdf}
+\caption{Negative controls. (a--c) Median per-patient dose slope (95\% bootstrap CI) against the patient's own dose (blue) and against another patient's dose map in tissue that received $<\SI{5}{Gy}$ (orange, dose term only), which no radiation effect can explain. FLAIR fails this control in parenchyma; ADC passes it; the class-B $\log|J|$ association passes it but is confined to $<\SI{6}{mm}$ from CSF. (d) ADC in class P after deformable registration. From left: the conventional slope on the mirror pipeline's class-P voxels; the geometry-matched mirror-pair slope (each voxel against its contralateral homolog); mirror pairs $\geq\SI{6}{mm}$ from CSF; and mirror pairs with another patient's dose. Dots: patients; black: mean $\pm1.96$ standard errors.}
+\label{fig:controls}
+\end{figure}
+
+\subsection{Negative controls for ADC in parenchyma}\label{sec:res-mirror}
+ADC in class P passed the borrowed-dose control with and without the distance term (Table~\ref{tab:controls}; Figure~\ref{fig:controls}b). Across \StSpecN{} analysis specifications, \StSpecFrac{} gave Wilcoxon $p<0.05$, but only \StSpecSign{} did so by the sign test. Further ADC results are in Appendix Table~\ref{tab:adc-extra}.
+
+The geometry-matched comparison was inconclusive (Figure~\ref{fig:controls}d). A homolog that also met the analysis criteria existed for a median of \MirPairFrac{} of class-P voxels per scan. Comparing each such voxel with its homolog, which shares depth, height and distance from the midline, roughly halved the slope ($\TxMirPairs$ against $\TxMirHead\adcunit$ for the conventional slope on the same voxels), but the per-patient difference between the two estimates was not significant ($p=\TxMirDiffP$). The data cannot distinguish a halved effect from an unchanged one. With rigid alignment the mirror-pair slope was close to zero and significantly below the conventional slope. Within the deformably registered data, no subgroup was significant on its own (smallest $p=\TxMirSubMinP$), and only one of 15 pair variants reached nominal significance. The mirror-pair borrowed-dose control was null. The mirror test had \MirPowerHead{} power for an effect of the conventional size, and the smallest effect it could detect with 80\% power was about \MirMDE\adcunit.
+
+The anatomical adjustments did not agree. Adding ventricle- and sulcal-CSF-proximity terms as covariates within each scan \emph{strengthened} the class-P association. Subtracting a non-linear anatomy pattern learned by gradient boosting from other patients' low-dose tissue reduced the median slope from $\TxCtlAdcConv$ to $\TxCtlAdcCsf$ with CSF-proximity features, and further with geometry or all six features. Only the CSF-proximity adjustment kept its power: it detected an injected $+50$ effect ($p=\TxCtlAdcCsfInjP$), whereas the six-feature adjustment recovered most of that effect but did not detect it.
+
+\begin{table}[htbp]
+\centering\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{p{0.30\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}}
+\toprule
+Test & FLAIR, class B & $\log|J|$, class B & ADC, class P \\
+\midrule
+Conventional patient-level slope & $\TxCtlFlConv$; $p=\TxCtlFlConvP$ & $\TxCtlLjConv$; $p=\TxCtlLjConvP$ & $\TxCtlAdcConv$; $p=\TxCtlAdcConvP$ \\
+Borrowed dose, tissue $<\SI{5}{Gy}$ (should be null) & $\TxCtlFlPlac$, $p=\TxCtlFlPlacP$ (dose only); $\TxCtlFlPlacDist$, $p=\TxCtlFlPlacDistP$ (with distance) & $\TxCtlLjPlac$, $p=\TxCtlLjPlacP$ & $\TxCtlAdcPlac$, $p=\TxCtlAdcPlacP$; $\TxCtlAdcPlacDist$, $p=\TxCtlAdcPlacDistP$ \\
+Restricted to $\geq\SI{6}{mm}$ from CSF & $\TxCtlFlFar$, $p=\TxCtlFlFarP$ & $\TxCtlLjFar$, $p=\TxCtlLjFarP$ & mirror pairs: mean $\TxMirCsf$, sign-flip $p=\TxMirCsfP$ \\
+CSF-proximity pattern removed & $\TxCtlFlCsf$, $p=\TxCtlFlCsfP$ & -- & $\TxCtlAdcCsf$, $p=\TxCtlAdcCsfP$ \\
+\quad same, with injected effect & detected, $p=\TxCtlFlCsfInjP$ & -- & detected, $p=\TxCtlAdcCsfInjP$ \\
+Contralateral homolog (mirror pairs) & -- & -- & mean $\TxMirPairs$ ($\TxMirPairsLo$ to \TxMirPairsHi), $p=\TxMirPairsP$; conventional on the same pipeline $\TxMirHead$ \\
+\midrule
+Interpretation & Artifact: CSF partial volume. & Artifact: registration at CSF boundaries. & Candidate; not replicated in SAILOR. \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{The three strongest conventional associations under negative controls (deformably registered data). Slopes are in units of the change at \SI{60}{Gy} $\EQD$ (FLAIR: normalized intensity; $\log|J|$; ADC: \adcunit{}). Values are per-patient medians with Wilcoxon $p$ from the control pipeline (per-voxel inclusion criteria), except the mirror rows, which give the patient mean with 95\% CI and sign-flip $p$. They differ from Table~\ref{tab:slopes} mainly because that table reports patient means with sign-flip $p$; the pipeline difference itself is small.}
+\label{tab:controls}
+\end{table}
+
+\subsection{Robustness of the conventional ADC result}\label{sec:res-fragile}
+The conventional ADC result rested on a few patients. Only \TxSynPos{} of \TxSynN{} patients had a positive slope (sign test $p=\StSignP$), the median slope was \StMedianCI{}, and removing the \StFragile{} most positive patients made the Wilcoxon test non-significant. With Wilcoxon instead of sign-flip $p$-values, the Holm-adjusted $p$ for ADC was \StHolmWil{}. In the \TxArmStdN{} patients not on \SI{40.05}{Gy}/15, the voxel-weighted slope was not significant, whereas equal-weight and rank-based slopes were. The population model understated this uncertainty: in a refit, the posterior standard deviation of the effect at \SI{60}{Gy} was about \StCrIwidth{} times smaller than that of a patient bootstrap (\StBootB{} resamples). Its apparent concavity ($\gamma=\GMSyngamma$, 90\% CrI) came from the hypofractionated arm ($\gamma=\StGammaHypo$), where it is confounded with age. The other patients gave $\gamma=\StGammaStd$, and a patient bootstrap gave $\gamma>1$ in \StGammaBoot{} of resamples. Fitted parameters are listed in Appendix Table~\ref{tab:params} for completeness.
+
+\subsection{Identifiability of the time course}
+On held-out patients a static dose response predicted ADC change as well as every kinetic model (Figure~\ref{fig:cv}). After registration, within-scan $R^2$ was \GMSyncvStatic{} for the static model and 1.8--4.1\% for the kinetic variants, and the static model had the highest log predictive density. The design explains this. If the fitted kinetic model were exactly true with known parameters, patient-grouped cross-validation could gain at most \KinCeilStatic{} to \KinCeilKin{} of within-scan variance, against a fold-to-fold standard deviation of \KinFoldSD{} points, because the fitted $K(t)$ varies little across the actual scan times (coefficient of variation \KinKcv{}; Appendix Figure~\ref{fig:design}). Only \KinTwoFu{} of \NadcPatients{} patients had two ADC follow-ups, and only \KinEarly{} of these had their first follow-up within 10 weeks of the RT midpoint. The posterior standard deviations of the recovery and persistence parameters were \KinRatioR{} and \KinRatioP{} times their prior standard deviations. Within patients, the dose slope was reproducible between follow-ups (Spearman \KinFuRhoPaper{}) and increased from the first to the second follow-up in \KinPair{} patients. In a ``predict the next scan'' design, which gives kinetics more leverage, kinetic models still did not help (backward prediction: \TxNextBackStatic{} for the static model, \KinNextBackTurn{} for the turnover model), and no patient-specific model beat population-only prediction.
+
+\begin{figure}[t]
+\centering
+\IfFileExists{figures/fig4_cv.pdf}{\includegraphics[width=0.75\linewidth]{figures/fig4_cv.pdf}}{\tbd{figure pending}}
+\caption{Patient-grouped 5-fold cross-validation for ADC in class P: within-scan variance of ADC change explained in held-out patients, relative to a model without dose. Dots: folds; bars: mean. SyN: deformably registered follow-ups.}
+\label{fig:cv}
+\end{figure}
+
+\subsection{Identifiability of \texorpdfstring{$\alpha/\beta$}{alpha/beta}}
+The profiles used rigidly aligned data (Appendix Figure~\ref{fig:ab} shows the FLAIR profiles); the matched-dose comparison used deformably registered data. Within one schedule, $\alpha/\beta$ changes only the curvature of the dose response, which trades off against $\gamma$, and the profile likelihood was flat (\ABadcRange{}\,Gy for ADC outside the target). A very low $\alpha/\beta$ (\ABallBest{}\,Gy) was favored only when the target was included, or when all patients shared one amplitude. Between schedules, at matched physical dose ($\leq\SI{34}{Gy}$), slopes in the hypofractionated arm were \ABmatched{} times those in the standard arm. The linear--quadratic model allows only \ABlq{}-fold (for $\alpha/\beta$ of 1--10 Gy and $\gamma=0.68$), although the interval reaches that range, and the arms differed in age (median \ABage{} years; AUC \ABauc{}).
+
+\subsection{Between-patient variability}\label{sec:res-var}
+No baseline feature robustly predicted patient sensitivity. With rigidly aligned data, the best two-stage association was \PredBest{}; leave-one-out ridge gave $R^2=\PredRidge$ (permutation $p=\PredPerm$). The per-patient estimates had reliability \StReliab{}, so attenuation does not explain this. With \NadcPatients{} patients, power for a true correlation of 0.3 is about \TxPowerRhoThree{}, and about \StPowerN{} patients would be needed for 80\%. The log-normal patient amplitude, which forces every patient's effect to have the sign of the population effect, failed a posterior-predictive check: it predicted \StPPCpred{} patients with a positive slope against \TxPPCobs{} observed ($p=\StPPCp$). An additive (sign-free) patient effect predicted held-out patients better ($\Delta$lppd \StAddLppd{}, SE \StAddSE{}). Covariates inside the hierarchical model did not reduce $\sigma_A$. Baseline-adjusted slopes were larger in frailer, older patients on the short schedule (WHO PS: \StPS{}), but this was significant for only \StPSrobust{} of slope definitions and overlaps with the schedule effect. Sensitivity was not robustly associated with survival (hazard ratio \StHRmodel{} for the model-based estimate).
+
+\subsection{External cohort audit}
+PROTEAS has no diffusion imaging, so it could not test the ADC endpoint. An audit of the other endpoints found problems that rule them out as processed: dose maps that missed the lesion in three patients (offset from it, largely outside the brain, or mirrored left to right); treatment courses mixed or summed, or the fractionation misrecorded, in three to four patients; day/month swaps in some follow-up dates; agreement of only \ProtLabelAgree{} between our tissue classes and the dataset's own gray-matter labels; and loss of about \ProtDoseLost{} of the tissue receiving $\geq\SI{5}{Gy}$ to the \SI{10}{mm} exclusion margin, which left only \ProtHighDoseFrac{} of analyzed voxels at $\geq\SI{5}{Gy}$. After the affected patients were excluded and the dates and labels corrected, FLAIR, T1 and $\log|J|$ in the dosed tissue within \SI{30}{mm} of lesions were null or borderline. Volume change in the high-dose shell tracked lesion and edema shrinkage, that is, tumor response.
+
+\subsection{Deep-learning shortcut experiment}\label{sec:res-cnn}
+Table~\ref{tab:cnn} lists all readouts of the experiment.
+
+\paragraph{Anatomy explains the learned slope.} In the \CnnN{} patients of this experiment, observed FLAIR change in classes P and B had a negative dose slope that, as in Section~\ref{sec:res-flair}, was concentrated within \SI{6}{mm} of CSF (Figure~\ref{fig:cnnsailor}a). The anatomy-only network never saw a dose map, yet its held-out predictions reproduced the slope ($\TxCnnPredAnat$, against $\TxCnnObs$ observed). After its prediction was subtracted, no dose association was left ($\TxCnnResid$, 95\% CI $\TxCnnResidLo$ to \TxCnnResidHi), near CSF or beyond it. The same held when the baseline FLAIR-hyperintense class, \CnnFracFour{} of the training voxels, was included. Within that class alone a small positive residual remained (exploratory, not corrected for multiplicity).
+
+\paragraph{Power of the adjustment.} With the known $+0.05$ effect injected, the anatomy-only adjustment kept \CnnRecovCI{} of it; the network absorbed the rest through its anatomical inputs. Scaled by this recovery, the real-data residual is compatible with FLAIR effects between about \CnnBoundLo{} and $+$\CnnBound{} at \SI{60}{Gy} $\EQD$. A positive effect larger than about a third of the injected one is unlikely. This bound comes from one network trained with one random seed.
+
+\paragraph{Dose network.} The network trained with each patient's own plan learned to use it: zeroing the dose channel changed its predictions in proportion to the planned dose. The network trained with a borrowed plan showed almost no such dependence. The dose input did not make the predictions more accurate. The mean per-scan correlation with the observed change was \CnnRDose{} for the dose network and \CnnRAnat{} for the anatomy-only network, and the borrowed-plan network fell in between. Both networks that received a plan predicted steeper slopes than the data, so part of the excess was not specific to the patient's own dose.
+
+\paragraph{Skill and attribution with an injected effect.} With the injected effect, the dose network's dose-channel effect shifted by \CnnAttrShift{} (about \CnnAttrRecov{} of the injected effect), yet its skill stayed below that of the anatomy-only network. Attribution to the dose input thus responded to a shortcut and to a real effect alike, and the skill comparison missed a real effect of this size.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{L{0.20\linewidth}L{0.18\linewidth}L{0.18\linewidth}L{0.18\linewidth}L{0.18\linewidth}}
+\toprule
+Readout & Classes P and B & $<\SI{6}{mm}$ from CSF & $\geq\SI{6}{mm}$ from CSF & With hyperintense class \\
+\midrule
+\multicolumn{5}{l}{\emph{Per-scan dose slope (distance-adjusted)}}\\
+Observed change & \CnnObs & \CnnObsNear & \CnnObsPar & \CnnObsAll \\
+Anatomy-only prediction & \CnnPredAnat & \CnnPredAnatNear & \CnnPredAnatPar & \CnnPredAnatAll \\
+Observed minus anatomy-only & \CnnResid & \CnnResidNear & \CnnResidPar & \CnnResidAll \\
+\quad same, injected $+0.05$ & \CnnResidInj & \CnnResidNearInj & \CnnResidParInj & \CnnResidAllInj \\
+Dose-network prediction & \CnnPredDose & & & \\
+Borrowed-plan prediction & \CnnPredBorrow & & & \\
+\midrule
+\multicolumn{5}{l}{\emph{Dose-channel effect}}\\
+Dose network & \CnnAttrDose & \multicolumn{3}{l}{injected $+0.05$: \CnnAttrDoseInj} \\
+Borrowed-plan network & \CnnAttrBorrow & \multicolumn{3}{l}{injected $+0.05$: \CnnAttrBorrowInj} \\
+\midrule
+\multicolumn{5}{l}{\emph{Skill (mean per-scan Pearson $r$)}}\\
+Anatomy-only / dose / borrowed & \CnnRAnat{} / \CnnRDose{} / \CnnRBorrow & \multicolumn{3}{L{0.56\linewidth}}{dose minus anatomy-only \CnnRdiff{} (injected: \CnnRdiffInj); dose minus borrowed \CnnRdiffBorrow} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Deep-learning shortcut experiment (CFB-GBM, FLAIR, \CnnN{} patients, held-out predictions). Slopes are patient means of the per-scan slope on $(\EQD/60)^{0.6}$, with patient-bootstrap 95\% CI and sign-flip $p$. Scaled by the lower limit of the recovery, the upper bound on a real FLAIR effect is \CnnBoundHi{}. The last column also includes the baseline FLAIR-hyperintense class; within that class alone the residual was \CnnResidFour{} (exploratory).}
+\label{tab:cnn}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig5_cnn_sailor.pdf}
+\caption{(a) Deep-learning shortcut experiment (CFB-GBM, FLAIR, classes P and B, \CnnN{} patients, held-out predictions). Per-patient dose slopes (dots) with mean and patient-bootstrap 95\% CI, on real data (blue) and with a known effect of $+0.05\times(\EQD/60)^{0.6}$ injected (green; dashed line: injected size). The top three rows show the per-scan slope on $(\EQD/60)^{0.6}$, adjusted for distance to the GTV, of the observed change, of the predictions of the anatomy-only network (which never sees dose), and of the observed change minus those predictions. The bottom two rows show the dose-channel effect (prediction minus prediction with the dose channel zeroed) of the dose network and of the network trained with a borrowed plan, regressed on the plan each was given. (b) SAILOR confirmatory test (\SaN{} patients). Mean and patient-bootstrap 95\% CI of the per-patient statistic: for the primary test, $T_i$, the distance-adjusted Spearman correlation of MD change with planned $\EQD$; for mirror pairs, the correlation of the within-pair MD-change difference with the $\EQD$ difference; and for borrowed dose (version with donor restrictions), $T_i$ computed with other patients' plans in tissue with own $\EQD<\SI{5}{Gy}$. Per-patient values are not shown (data-use agreement). Dashed and dotted lines: mean primary statistic after injecting effects of $+37$ and $+78\adcunit$ at \SI{60}{Gy} into the same data (the CFB-GBM mirror and conventional estimates fixed in the protocol).}
+\label{fig:cnnsailor}
+\end{figure}
+
+\subsection{Pre-specified confirmatory test}\label{sec:res-sailor}
+\paragraph{Cohort and QC.} Of the \SaPatientsTotal{} SAILOR patients, \SaN{} had a dose map, a baseline and at least one follow-up before progression, giving \SaScans{} follow-up scans. All analyzed diffusion scans were acquired on one \SI{3}{T} scanner with the same DTI protocol. \SaCrossUpgrade{} patient's follow-up was acquired after a software upgrade that shortened the repetition time from \SaTRpre{} to \SI{\SaTRpost}{s}, while that patient's baseline was acquired before it. Follow-ups were a median of \SaFuMedian{} days after baseline (maximum \SaFuMax{}), and only \SaFuAfterSeventy{}, were acquired from day 70 onward. The \SaQcReview{} scans flagged by low registration mutual information were judged aligned on the dose-free montages (one as borderline), so no scan was excluded.
+
+\paragraph{Primary result and decision.} The protocol decision was \emph{not confirmed, with evidence against an effect of the CFB-GBM size}. The mean primary statistic was $\TxSaMean$ ($p=\TxSaP$; Figure~\ref{fig:cnnsailor}b, Table~\ref{tab:sailor-sens}). Under the pre-specified assumption that an effect builds up with the delivered dose, the test had \SaPowThirtySeven{} power for the CFB-GBM mirror estimate fixed in the protocol ($+37\adcunit$ at \SI{60}{Gy}) and \SaPowSeventyEight{} for the conventional estimate ($+78$; Table~\ref{tab:sailor-power}). The upper confidence limit of the observed statistic is about a third of the value expected under the smaller of the two effects.
+
+\paragraph{Controls.} The mirror test was also null. The borrowed-dose statistic, computed with the donor restrictions of the analysis code, was not significant by the pre-specified sign-flip test; its bootstrap interval just excluded zero. It was the same size as the real statistic on the same patients' $<\SI{5}{Gy}$ tissue. In the protocol-literal version (post hoc), which removes the donor restrictions so that the real and borrowed statistics use the same voxels, the borrowed-dose statistic was close to zero. Neither version affects the decision, which rests on the null primary test.
+
+\paragraph{Sensitivity analyses.} Every pre-specified sensitivity analysis on the primary tissue agreed with the primary result (Table~\ref{tab:sailor-sens}). The post-progression analysis is reported for all \TxSaAfterPDN{} patients, as the protocol specifies (Appendix~\ref{app:deviations}); the post-progression scans did not go through scan QC. With the correct 30 fractions for the one misassigned patient, the primary result was unchanged, and the dose-accrual slope during RT was not significant.
+
+\begin{table}[htbp]
+\centering\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{ll}
+\toprule
+Analysis & Mean statistic \\
+\midrule
+Primary & \SaPrimary{}; \SaPrimWil{} \\
+Mirror pairs & \SaMirror{} \\
+Borrowed dose, donor restrictions & \SaPlacebo{} \\
+\quad real dose, same $<\SI{5}{Gy}$ tissue & \SaRealFive{} \\
+\quad real minus borrowed & \SaRealMinusPlacebo{} \\
+Borrowed dose, protocol-literal$^{d}$ & \SaPlaceboLit{} \\
+\quad real minus borrowed & \SaRealMinusPlaceboLit{} \\
+\midrule
+RT start 7 days later & \SaShiftMinus{} \\
+RT start 7 days earlier & \SaShiftPlus{} \\
+No distance adjustment & \SaUnadj{} \\
+Without the patient with the rescaled dose map$^{a}$ & \SaExclSubTwentySix{} \\
+Without the two reviewed scans$^{a}$ & \SaExclReview{} \\
+Including post-progression scans$^{a,b}$ & \SaAfterPD{} \\
+Misassigned patient with 30 fractions$^{d}$ & \SaSubFourteen{} \\
+Provided white-matter mask (different tissue)$^{c}$ & \SaNawm{}; \SaNawmWil{} \\
+\midrule
+Dose-accrual slope during RT (secondary) & \SaAccrual{} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{SAILOR results: mean per-patient statistic $T_i$ (or its mirror or borrowed-dose analog) with patient-bootstrap 95\% CI and sign-flip $p$. $^{a}$Added by amendment before any dose correlation was computed. $^{b}$Corrected post hoc to include all \TxSaAfterPDN{} patients (Appendix~\ref{app:deviations}). $^{c}$\SaNawmN{} patients; not interpreted as a decrease (see text). $^{d}$Post hoc.}
+\label{tab:sailor-sens}
+\end{table}
+
+\paragraph{White-matter subset.} In the provided normal-appearing white-matter mask (\SaNawmN{} patients; one had an empty mask) the statistic was negative. The protocol noted in advance (Amendment~3) that the primary statistic leaned negative on synthetic null data, in one simulation of 10 patients, and stated that a significantly negative primary statistic is evidence of an MD decrease only if the mirror test is also significantly negative. No mirror test was specified for this subset, and the mirror test on the primary tissue was null. We do not interpret the white-matter result as a decrease.
+
+\paragraph{Power under other time courses (post hoc).} The pre-specified power check assumes that the effect grows with the delivered dose, which places much of it in the scans acquired during RT, whereas the CFB-GBM follow-ups were taken months after RT. We repeated the check with other time courses (Table~\ref{tab:sailor-power}). Power for $+37$ stayed high for an effect constant from baseline or present only after the end of RT, although the mirror test had only moderate power for the latter. For an effect present only from day 70 it fell to \SaPowDaySeventyThirtySeven{}.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{$+37\adcunit$} & \multicolumn{2}{c}{$+78\adcunit$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Time course of the injected effect & Primary & Mirror & Primary & Mirror \\
+\midrule
+Builds up with delivered dose (pre-specified) & \SaPowThirtySeven & \SaPowThirtySevenMir & \SaPowSeventyEight & -- \\
+Constant from baseline & \SaPowConstThirtySeven & \SaPowConstThirtySevenMir & \SaPowConstSeventyEight & \SaPowConstSeventyEightMir \\
+Present only after the end of RT & \SaPowAfterRTThirtySeven & \SaPowAfterRTThirtySevenMir & \SaPowAfterRTSeventyEight & \SaPowAfterRTSeventyEightMir \\
+Present only from day 70 & \SaPowDaySeventyThirtySeven & \SaPowDaySeventyThirtySevenMir & \SaPowDaySeventySeventyEight & \SaPowDaySeventySeventyEightMir \\
+\bottomrule
+\end{tabular}
+\caption{SAILOR power for effects of the CFB-GBM mirror ($+37$) and conventional ($+78$) size at \SI{60}{Gy} $\EQD$. Only the first row was pre-specified; the others are post hoc.}
+\label{tab:sailor-power}
+\end{table}

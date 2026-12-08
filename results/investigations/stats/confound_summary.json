@@ -1,0 +1,259 @@
+{
+ "slope_csf6_test": {
+  "n": 60,
+  "n_pos": 39,
+  "sign_p": 0.027340133868077935,
+  "wilcoxon_p": 0.0142296264381513,
+  "t_p": 0.0071051918925164525,
+  "signflip_mean_p": 0.0047997600119994,
+  "median": 45.019070244303755,
+  "median_ci95": [
+   6.186556931108519,
+   82.80215399004491
+  ],
+  "mean": 59.59816929361554
+ },
+ "spearman_with_slope": {
+  "rho_dose_csf": [
+   -0.010669630452903587,
+   0.9355132774364819
+  ],
+  "rho_dose_logjac": [
+   0.254959711030842,
+   0.04929992338029044
+  ],
+  "frac_near_csf_hi": [
+   0.13959433175882194,
+   0.28743470001608057
+  ],
+  "frac_near_csf_all": [
+   0.14187274242845235,
+   0.27956147456553815
+  ]
+ },
+ "spearman_geometry_vs_predictors": {
+  "rho_dose_csf": {
+   "log_gtv_ml": 0.04,
+   "gtv_abs_midline_mm": 0.144,
+   "who_ps": -0.13
+  },
+  "rho_dose_logjac": {
+   "log_gtv_ml": 0.22,
+   "gtv_abs_midline_mm": 0.03,
+   "who_ps": 0.311
+  },
+  "frac_near_csf_hi": {
+   "log_gtv_ml": 0.127,
+   "gtv_abs_midline_mm": -0.282,
+   "who_ps": 0.191
+  }
+ },
+ "predictors_vs_slope_csf6": {
+  "log_gtv_ml": [
+   0.4332870241733816,
+   0.0005440343215861093
+  ],
+  "gtv_abs_midline_mm": [
+   -0.34020561267018623,
+   0.007822676273509558
+  ],
+  "who_ps": [
+   0.3329400912943912,
+   0.009341156667578059
+  ],
+  "hypofx_40_15": [
+   0.27016652499716276,
+   0.036827327264748175
+  ],
+  "age": [
+   0.2996536929894188,
+   0.020018079170976658
+  ]
+ },
+ "r_slope ~ r_log_gtv_ml + r_gtv_abs_midline_mm + r_who_ps": {
+  "r_log_gtv_ml": [
+   0.186,
+   0.2097
+  ],
+  "r_gtv_abs_midline_mm": [
+   -0.246,
+   0.1209
+  ],
+  "r_who_ps": [
+   0.256,
+   0.0408
+  ]
+ },
+ "r_slope ~ r_log_gtv_ml + r_gtv_abs_midline_mm + r_who_ps + r_rho_dose_csf + r_rho_dose_logjac + r_frac_near_csf_hi": {
+  "r_log_gtv_ml": [
+   0.144,
+   0.382
+  ],
+  "r_gtv_abs_midline_mm": [
+   -0.293,
+   0.1144
+  ],
+  "r_who_ps": [
+   0.212,
+   0.1129
+  ],
+  "r_rho_dose_csf": [
+   0.033,
+   0.7998
+  ],
+  "r_rho_dose_logjac": [
+   0.18,
+   0.2178
+  ],
+  "r_frac_near_csf_hi": [
+   -0.038,
+   0.8032
+  ]
+ },
+ "r_slope ~ r_log_gtv_ml + r_gtv_abs_midline_mm + r_who_ps + r_age + r_hypofx_40_15": {
+  "r_log_gtv_ml": [
+   0.167,
+   0.308
+  ],
+  "r_gtv_abs_midline_mm": [
+   -0.233,
+   0.1615
+  ],
+  "r_who_ps": [
+   0.251,
+   0.0624
+  ],
+  "r_age": [
+   -0.004,
+   0.9836
+  ],
+  "r_hypofx_40_15": [
+   0.095,
+   0.699
+  ]
+ },
+ "r_slope_ancova ~ r_log_gtv_ml + r_gtv_abs_midline_mm + r_who_ps": {
+  "r_log_gtv_ml": [
+   0.201,
+   0.1031
+  ],
+  "r_gtv_abs_midline_mm": [
+   -0.138,
+   0.2991
+  ],
+  "r_who_ps": [
+   0.375,
+   0.0019
+  ]
+ },
+ "r_slope_ancova ~ r_log_gtv_ml + r_gtv_abs_midline_mm + r_who_ps + r_rho_dose_csf + r_rho_dose_logjac + r_frac_near_csf_hi": {
+  "r_log_gtv_ml": [
+   0.186,
+   0.1662
+  ],
+  "r_gtv_abs_midline_mm": [
+   -0.117,
+   0.4477
+  ],
+  "r_who_ps": [
+   0.271,
+   0.0284
+  ],
+  "r_rho_dose_csf": [
+   -0.146,
+   0.2696
+  ],
+  "r_rho_dose_logjac": [
+   0.205,
+   0.1402
+  ],
+  "r_frac_near_csf_hi": [
+   0.117,
+   0.4218
+  ]
+ },
+ "r_slope_ancova ~ r_log_gtv_ml + r_gtv_abs_midline_mm + r_who_ps + r_age + r_hypofx_40_15": {
+  "r_log_gtv_ml": [
+   0.17,
+   0.2068
+  ],
+  "r_gtv_abs_midline_mm": [
+   -0.099,
+   0.4838
+  ],
+  "r_who_ps": [
+   0.358,
+   0.0062
+  ],
+  "r_age": [
+   0.139,
+   0.4098
+  ],
+  "r_hypofx_40_15": [
+   0.001,
+   0.9965
+  ]
+ },
+ "r_slope_csf6 ~ r_log_gtv_ml + r_gtv_abs_midline_mm + r_who_ps": {
+  "r_log_gtv_ml": [
+   0.297,
+   0.0119
+  ],
+  "r_gtv_abs_midline_mm": [
+   -0.175,
+   0.1788
+  ],
+  "r_who_ps": [
+   0.216,
+   0.0763
+  ]
+ },
+ "r_slope_csf6 ~ r_log_gtv_ml + r_gtv_abs_midline_mm + r_who_ps + r_rho_dose_csf + r_rho_dose_logjac + r_frac_near_csf_hi": {
+  "r_log_gtv_ml": [
+   0.297,
+   0.0359
+  ],
+  "r_gtv_abs_midline_mm": [
+   -0.157,
+   0.3142
+  ],
+  "r_who_ps": [
+   0.171,
+   0.191
+  ],
+  "r_rho_dose_csf": [
+   -0.08,
+   0.5635
+  ],
+  "r_rho_dose_logjac": [
+   0.073,
+   0.6078
+  ],
+  "r_frac_near_csf_hi": [
+   0.062,
+   0.6709
+  ]
+ },
+ "r_slope_csf6 ~ r_log_gtv_ml + r_gtv_abs_midline_mm + r_who_ps + r_age + r_hypofx_40_15": {
+  "r_log_gtv_ml": [
+   0.27,
+   0.0402
+  ],
+  "r_gtv_abs_midline_mm": [
+   -0.148,
+   0.2523
+  ],
+  "r_who_ps": [
+   0.205,
+   0.0968
+  ],
+  "r_age": [
+   0.06,
+   0.7248
+  ],
+  "r_hypofx_40_15": [
+   0.065,
+   0.7616
+  ]
+ }
+}
