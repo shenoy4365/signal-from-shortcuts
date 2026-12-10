@@ -5,7 +5,7 @@
 Arnav Shenoy (University of Illinois Urbana-Champaign) · Ricky Savjani (Department of Radiation Oncology,
 University of California, Los Angeles)
 
-- **Paper:** [`paper/main.pdf`](paper/main.pdf) (arXiv link to be added)
+- **Paper:** <https://arxiv.org/abs/2612.14068>
 - **Repository:** <https://github.com/shenoy4365/signal-from-shortcuts>
 - **Code license:** MIT ([`LICENSE`](LICENSE))
 - **Data:** open (CFB-GBM, PROTEAS) or under a data-use agreement (SAILOR). No data are redistributed here.
