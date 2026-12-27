@@ -45,5 +45,5 @@ __pycache__/
 .DS_Store
 ._*
 
-# ---- Package prepared for co-author review (local only) ----------------------------------------------------
-for_savjani/
+# Internal reference audit (local only)
+paper/refs_verification.md
