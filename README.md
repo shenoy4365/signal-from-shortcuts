@@ -2,8 +2,7 @@
 
 **Negative controls for learning dose–response from brain MRI after glioblastoma radiotherapy**
 
-Arnav Shenoy (University of Illinois Urbana-Champaign) · Ricky Savjani (Department of Radiation Oncology,
-University of California, Los Angeles)
+Authored by Arnav Shenoy (UIUC) and Dr. Ricky R. Savjani, MD, PhD (Department of Radiation Oncology, UCLA)
 
 [![arXiv](https://img.shields.io/badge/arXiv-2612.14068-b31b1b.svg)](https://arxiv.org/abs/2612.14068)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
