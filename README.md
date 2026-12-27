@@ -106,4 +106,4 @@ Please also cite the datasets you use (full references in `paper/refs.bib`).
 ## License
 
 Code: MIT ([`LICENSE`](LICENSE)). Datasets keep their own terms: CFB-GBM and PROTEAS are CC BY 4.0; SAILOR is
-under the EBRAINS data-use agreement. Questions: open an issue or email ashenoy5@illinois.edu.
+under the EBRAINS data-use agreement. If you have any questions, please contact ashenoy5@illinois.edu.
